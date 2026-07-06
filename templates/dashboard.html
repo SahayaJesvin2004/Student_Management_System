@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center text-primary mb-4">
+        📊 Dashboard
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- Total Students -->
+        <div class="col-md-4">
+
+            <div class="card bg-primary text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Students</h5>
+
+                    <h1>{{ total_students }}</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Average Age -->
+        <div class="col-md-4">
+
+            <div class="card bg-success text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Average Age</h5>
+
+                    <h1>{{ avg_age }}</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Total Courses -->
+        <div class="col-md-4">
+
+            <div class="card bg-warning text-dark shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Courses</h5>
+
+                    <h1>{{ total_courses }}</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    <div class="text-center">
+
+        <a href="/add_student" class="btn btn-primary btn-lg me-2">
+            ➕ Add Student
+        </a>
+
+        <a href="/students" class="btn btn-success btn-lg me-2">
+            👨‍🎓 View Students
+        </a>
+
+        <a href="/import_students" class="btn btn-info btn-lg me-2">
+            📥 Import Excel
+        </a>
+
+        <a href="/export" class="btn btn-secondary btn-lg">
+            📤 Export Excel
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

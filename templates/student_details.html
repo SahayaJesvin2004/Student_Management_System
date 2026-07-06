@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white text-center">
+            <h2>Student Details</h2>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4 text-center">
+
+                    {% if student["photo"] %}
+                        <img src="{{ url_for('static', filename='uploads/' + student['photo']) }}"
+                             width="200"
+                             height="200"
+                             class="img-thumbnail rounded-circle">
+                    {% else %}
+                        <h5>No Photo</h5>
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-8">
+
+                    <h4><b>ID :</b> {{ student["id"] }}</h4>
+                    <hr>
+
+                    <h4><b>Name :</b> {{ student["name"] }}</h4>
+                    <hr>
+
+                    <h4><b>Age :</b> {{ student["age"] }}</h4>
+                    <hr>
+
+                    <h4><b>Course :</b> {{ student["course"] }}</h4>
+
+                </div>
+
+            </div>
+
+            <div class="mt-4 text-center">
+
+                <a href="/students" class="btn btn-secondary">
+                    Back
+                </a>
+
+                <a href="/edit/{{ student['id'] }}" class="btn btn-warning">
+                    Edit
+                </a>
+
+                <a href="/delete/{{ student['id'] }}"
+                   class="btn btn-danger"
+                   onclick="return confirm('Are you sure?')">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
